@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Обзор рассылок</h1>
+<div class="metrics">
+  <div>Всего рассылок<strong>{{ total }}</strong></div>
+  <div>Активных рассылок<strong>{{ active }}</strong></div>
+  <div>Уникальных клиентов<strong>{{ clients }}</strong></div>
+</div>
+{% if user.is_authenticated %}<a class="button" href="/mailings/">Перейти к рассылкам →</a>{% endif %}
+{% endblock %}

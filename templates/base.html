@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title|default:"Сервис рассылок" }}</title>
+  <link rel="stylesheet" href="{% url 'style' %}">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="/">✉ Почта</a>
+  {% if user.is_authenticated %}
+    <a href="/recipients/">Клиенты</a>
+    <a href="/messages/">Сообщения</a>
+    <a href="/mailings/">Рассылки</a>
+    <a href="/report/">Статистика</a>
+    {% if manager %}<a href="/users/">Пользователи</a>{% endif %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Выйти</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Войти</a>
+    <a class="button" href="/register/">Регистрация</a>
+  {% endif %}
+</nav></header>
+<main>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

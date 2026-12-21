@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{% url 'list' section %}">← {{ title }}</a>
+<h1>{{ item }}</h1>
+<section>
+{% if section == "mailings" %}
+  <b>{{ item.status }}{% if item.disabled %} · Отключена{% endif %}</b>
+  <p>{{ item.start_time }} — {{ item.end_time }}</p>
+  {{ item.message.body|linebreaks }}
+  <h2>Получатели</h2>
+  {% for person in item.recipients.all %}<p>{{ person }}</p>{% empty %}Нет получателей{% endfor %}
+{% elif section == "messages" %}{{ item.body|linebreaks }}
+{% else %}{{ item.comment|default:"Без комментария"|linebreaks }}{% endif %}
+</section>
+<div class="row">
+{% if user == item.owner %}
+  {% if section == "mailings" and not item.disabled %}
+    <form method="post" action="{% url 'send' item.pk %}">{% csrf_token %}<button>Отправить</button></form>
+  {% endif %}
+  <a href="{% url 'edit' section item.pk %}">Изменить</a>
+  <a href="{% url 'delete' section item.pk %}">Удалить</a>
+{% endif %}
+{% if manager and section == "mailings" and not item.disabled %}
+  <form method="post" action="{% url 'disable' item.pk %}">{% csrf_token %}<button>Отключить</button></form>
+{% endif %}
+</div>
+{% endblock %}

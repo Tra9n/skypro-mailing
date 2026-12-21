@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Удалить запись?</h1>
+<section>{{ item }}</section>
+<form method="post">{% csrf_token %}<button>Удалить</button> <a href="{% url 'detail' section item.pk %}">Отмена</a></form>
+{% endblock %}

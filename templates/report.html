@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Моя статистика</h1>
+<div class="metrics">
+  <div>Успешных попыток<strong>{{ success }}</strong></div>
+  <div>Неуспешных попыток<strong>{{ failed }}</strong></div>
+  <div>Отправлено писем<strong>{{ sent }}</strong></div>
+</div>
+<h2>История попыток</h2>
+<section>
+{% for attempt in attempts %}
+  <div class="row">
+    <span>{{ attempt.attempt_time|date:"d.m.Y H:i:s" }}</span>
+    <a href="{% url 'detail' 'mailings' attempt.mailing_id %}">{{ attempt.mailing }}</a>
+    <b>{{ attempt.status }}</b>
+    <small>{{ attempt.server_response }}</small>
+  </div>
+{% empty %}Попыток пока нет.{% endfor %}
+</section>
+{% endblock %}
