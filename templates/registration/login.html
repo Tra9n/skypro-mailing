@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form">
+<h1>Вход</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}<button>Войти</button></form>
+<a href="{% url 'password_reset' %}">Забыли пароль?</a>
+</section>
+{% endblock %}

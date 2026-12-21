@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form">
+<h1>{{ title }}</h1>
+{% if section == "mailings" %}
+  {% load tz %}{% get_current_timezone as zone %}
+  <p>Часовой пояс — {{ zone }}. Сначала добавьте <a href="/recipients/new/">клиентов</a> и <a href="/messages/new/">сообщение</a>.</p>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>{{ button|default:"Сохранить" }}</button>
+</form>
+</section>
+{% endblock %}

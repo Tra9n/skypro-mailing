@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Пользователи</h1>
+<section>
+{% for account in accounts %}
+<div class="row">
+  <b>{{ account }}</b> {{ account.email }}
+  {% if account.blocked %}Заблокирован
+  {% elif account != user %}
+    <form method="post" action="{% url 'block' account.pk %}">{% csrf_token %}<button>Заблокировать</button></form>
+  {% endif %}
+</div>
+{% endfor %}
+</section>
+{% endblock %}
